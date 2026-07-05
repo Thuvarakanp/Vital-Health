@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 28px; background: var(--canvas); display: flex; gap: 32px; align-items: center; }
+  .ring { position: relative; width: 96px; height: 96px; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring-text { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .num { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+  .pct { font-size: 10px; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  .label { font-family: var(--font-display); font-weight: 600; font-size: 13px; margin-top: 6px; text-align: center; color: var(--ink-2); }
+</style></head>
+<body>
+  <div style="display:flex; flex-direction: column; align-items: center;">
+    <div class="ring">
+      <svg width="96" height="96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ECE9E1" stroke-width="8"/><circle cx="48" cy="48" r="42" fill="none" stroke="#E14A3F" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="216.4"/></svg>
+      <div class="ring-text"><div><div class="num">18%</div><div class="pct">Started</div></div></div>
+    </div>
+    <div class="label">Red · early</div>
+  </div>
+  <div style="display:flex; flex-direction: column; align-items: center;">
+    <div class="ring">
+      <svg width="96" height="96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ECE9E1" stroke-width="8"/><circle cx="48" cy="48" r="42" fill="none" stroke="#D69A1B" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="105.6"/></svg>
+      <div class="ring-text"><div><div class="num">60%</div><div class="pct">Halfway</div></div></div>
+    </div>
+    <div class="label">Amber · in progress</div>
+  </div>
+  <div style="display:flex; flex-direction: column; align-items: center;">
+    <div class="ring">
+      <svg width="96" height="96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ECE9E1" stroke-width="8"/><circle cx="48" cy="48" r="42" fill="none" stroke="#2E8B5E" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="58.1"/></svg>
+      <div class="ring-text"><div><div class="num">78%</div><div class="pct">Almost</div></div></div>
+    </div>
+    <div class="label">Green · near complete</div>
+  </div>
+  <div style="display:flex; flex-direction: column; align-items: center;">
+    <div class="ring">
+      <svg width="96" height="96"><circle cx="48" cy="48" r="42" fill="none" stroke="#ECE9E1" stroke-width="8"/><circle cx="48" cy="48" r="42" fill="none" stroke="#0E0E0C" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="0"/></svg>
+      <div class="ring-text"><div><div class="num">100%</div><div class="pct">Done</div></div></div>
+    </div>
+    <div class="label">Ink · complete</div>
+  </div>
+</body></html>

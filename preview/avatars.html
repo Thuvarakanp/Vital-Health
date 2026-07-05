@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 32px; background: var(--canvas); display: flex; flex-direction: column; gap: 28px; }
+  .row { display: flex; gap: 18px; align-items: center; }
+  .group-label { font-size: 10px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; min-width: 64px; }
+  .avatar { font-family: var(--font-display); font-weight: 700; display: grid; place-items: center;
+    border-radius: 14px; color: #5A1410; background: #FBE5E1; }
+  .avatar.circle { border-radius: 999px; }
+  .avatar.sm { width: 28px; height: 28px; font-size: 11px; }
+  .avatar.md { width: 40px; height: 40px; font-size: 14px; border-radius: 14px; }
+  .avatar.lg { width: 56px; height: 56px; font-size: 18px; border-radius: 18px; }
+  .avatar.xl { width: 80px; height: 80px; font-size: 26px; border-radius: 22px; }
+  .avatar.photo { background: radial-gradient(circle at 30% 30%, #F6F4EF, #DDD9CE); color: var(--ink-2); }
+  .avatar.green { background: #DCEDD7; color: #1F4A2C; }
+  .avatar.blue  { background: #CDE7F1; color: #14425A; }
+  .avatar.gold  { background: #F8E5A1; color: #5A4308; }
+  .avatar.lilac { background: #DCD3F0; color: #341A6E; }
+  /* Stack */
+  .stack { display: inline-flex; }
+  .stack .avatar { box-shadow: 0 0 0 3px #FFFFFF; }
+  .stack .avatar:not(:first-child) { margin-left: -10px; }
+  .stack .more { background: #161512; color: #FFFFFF; font-size: 11px; }
+  /* Status badge */
+  .with-status { position: relative; }
+  .with-status::after { content: ""; position: absolute; bottom: 0; right: 0; width: 12px; height: 12px;
+    border-radius: 999px; background: #2E8B5E; border: 2px solid #FFFFFF; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="group-label">Sizes</div>
+    <div class="avatar circle sm">GV</div>
+    <div class="avatar md">GV</div>
+    <div class="avatar lg">GV</div>
+    <div class="avatar xl">GV</div>
+  </div>
+  <div class="row">
+    <div class="group-label">Tones</div>
+    <div class="avatar md">PG</div>
+    <div class="avatar md green">LD</div>
+    <div class="avatar md blue">AK</div>
+    <div class="avatar md gold">SM</div>
+    <div class="avatar md lilac">RK</div>
+    <div class="avatar md photo">📷</div>
+  </div>
+  <div class="row">
+    <div class="group-label">Stack</div>
+    <div class="stack">
+      <div class="avatar md">GV</div>
+      <div class="avatar md green">PG</div>
+      <div class="avatar md blue">LD</div>
+      <div class="avatar md gold">AK</div>
+      <div class="avatar md more">+5</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="group-label">Status</div>
+    <div class="with-status"><div class="avatar circle lg">GV</div></div>
+    <span style="font-size: 13px; color: var(--ink-2);">Online · just synced</span>
+  </div>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 28px; background: var(--canvas); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .empty { background: #FFFFFF; border: 1px dashed #DDD9CE; border-radius: 20px; padding: 28px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .empty-glyph { width: 48px; height: 48px; border-radius: 14px;
+    background: #F6F4EF; color: var(--ink-2); display: grid; place-items: center; }
+  .empty-glyph svg { width: 22px; height: 22px; }
+  .empty-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.005em; }
+  .empty-sub { font-size: 12.5px; color: var(--ink-2); max-width: 280px; line-height: 1.5; }
+  .empty-action { background: #161512; color: #FFFFFF; border: none; padding: 8px 14px;
+    border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 12px;
+    cursor: pointer; margin-top: 4px; display: inline-flex; align-items: center; gap: 6px; }
+  .empty-action svg { width: 12px; height: 12px; }
+</style></head>
+<body>
+  <div class="empty">
+    <div class="empty-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+    <div>
+      <div class="empty-title">No allergies recorded yet.</div>
+      <div class="empty-sub">Add anything that's caused a reaction — drugs, foods, materials.</div>
+    </div>
+    <button class="empty-action">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add allergy
+    </button>
+  </div>
+  <div class="empty">
+    <div class="empty-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L15 8V2"/><path d="M8 2h8"/></svg></div>
+    <div>
+      <div class="empty-title">No lab reports yet.</div>
+      <div class="empty-sub">Scan a printed report, or connect Apollo Diagnostics to auto-sync results.</div>
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <button class="empty-action">Scan report</button>
+      <button class="empty-action" style="background: transparent; color: #0E0E0C; border: 1px solid #ECEAE4;">Connect lab</button>
+    </div>
+  </div>
+  <div class="empty">
+    <div class="empty-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+    <div>
+      <div class="empty-title">No results for "Vitamin K"</div>
+      <div class="empty-sub">Try a different search or check the spelling.</div>
+    </div>
+  </div>
+  <div class="empty" style="border-style: solid; border-color: #FBE5E1; background: #FBE5E1; color: #5A1410;">
+    <div class="empty-glyph" style="background: #E14A3F; color: #FFFFFF;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 8 0 4"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg></div>
+    <div>
+      <div class="empty-title">Sync failed</div>
+      <div class="empty-sub" style="color: #5A1410; opacity: 0.78;">Apollo Hospital couldn't be reached. We'll retry automatically.</div>
+    </div>
+    <button class="empty-action" style="background: #E14A3F;">Retry now</button>
+  </div>
+</body></html>

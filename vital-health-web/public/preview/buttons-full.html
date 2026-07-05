@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .group-label { font-size: 10px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; min-width: 64px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer; font-family: var(--font-display); font-weight: 600; transition: all 0.2s cubic-bezier(0.22,1,0.36,1); }
+  .btn:hover { filter: brightness(0.96); }
+  /* Sizes */
+  .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 999px; }
+  .btn-md { padding: 10px 16px; font-size: 13px; border-radius: 999px; }
+  .btn-lg { padding: 14px 22px; font-size: 15px; border-radius: 999px; }
+  /* Variants */
+  .btn-primary { background: #161512; color: #FFFFFF; }
+  .btn-secondary { background: #FFFFFF; color: #0E0E0C; border: 1px solid #ECEAE4; }
+  .btn-ghost { background: transparent; color: #0E0E0C; }
+  .btn-ghost:hover { background: #F6F4EF; }
+  .btn-destructive { background: #FBE5E1; color: #5A1410; }
+  .btn-emergency { background: #E14A3F; color: #FFFFFF; box-shadow: 0 4px 12px rgba(225,74,63,0.25); }
+  /* States */
+  .btn-disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+  .btn-loading { color: transparent; position: relative; }
+  .btn-loading::after { content: ""; position: absolute; inset: 0; display: grid; place-items: center;
+    background-image: radial-gradient(circle, currentColor 2px, transparent 2.5px),
+                      radial-gradient(circle, currentColor 2px, transparent 2.5px),
+                      radial-gradient(circle, currentColor 2px, transparent 2.5px);
+    background-size: 8px 8px; background-position: center; background-repeat: no-repeat;
+  }
+  .btn-icon { padding: 8px; width: 34px; height: 34px; justify-content: center; }
+  svg { width: 14px; height: 14px; }
+</style></head>
+<body>
+  <div class="row"><div class="group-label">Sizes</div>
+    <button class="btn btn-primary btn-sm">Small</button>
+    <button class="btn btn-primary btn-md">Default</button>
+    <button class="btn btn-primary btn-lg">Large</button>
+  </div>
+  <div class="row"><div class="group-label">Variants</div>
+    <button class="btn btn-primary btn-md">Primary</button>
+    <button class="btn btn-secondary btn-md">Secondary</button>
+    <button class="btn btn-ghost btn-md">Ghost</button>
+    <button class="btn btn-destructive btn-md">Destructive</button>
+    <button class="btn btn-emergency btn-md">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      Call emergency
+    </button>
+  </div>
+  <div class="row"><div class="group-label">With icon</div>
+    <button class="btn btn-primary btn-md">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add allergy
+    </button>
+    <button class="btn btn-secondary btn-md">
+      Open record
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </button>
+    <button class="btn btn-secondary btn-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+  </div>
+  <div class="row"><div class="group-label">States</div>
+    <button class="btn btn-primary btn-md">Default</button>
+    <button class="btn btn-primary btn-md btn-disabled">Disabled</button>
+    <button class="btn btn-primary btn-md btn-loading">Loading…</button>
+  </div>
+</body></html>

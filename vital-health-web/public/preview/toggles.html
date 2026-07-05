@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .group-label { font-size: 10px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; min-width: 72px; }
+  /* Switch */
+  .switch { width: 44px; height: 26px; border-radius: 999px; background: #D9D2C0; position: relative; cursor: pointer; transition: background 0.18s; flex-shrink: 0; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF; transition: left 0.18s cubic-bezier(0.22,1,0.36,1); }
+  .switch.on { background: #2E8B5E; }
+  .switch.on::after { left: 21px; }
+  .switch.danger.on { background: #E14A3F; }
+  /* Checkbox */
+  .check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--ink-3); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+  .check.checked { background: #161512; border-color: #161512; color: #FFFFFF; }
+  .check.checked::after { content: ""; width: 10px; height: 5px; border-left: 2px solid #FFFFFF; border-bottom: 2px solid #FFFFFF; transform: rotate(-45deg) translate(1px,-1px); }
+  /* Radio */
+  .radio { width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid var(--ink-3); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+  .radio.checked { border-color: #161512; }
+  .radio.checked::after { content: ""; width: 10px; height: 10px; border-radius: 999px; background: #161512; }
+  /* Item wrap */
+  .item { display: flex; align-items: center; gap: 10px; }
+  .item-label { font-family: var(--font-display); font-weight: 500; font-size: 14px; }
+  .item-sub { font-size: 11px; color: var(--ink-2); }
+  .item-stack { display: flex; flex-direction: column; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="group-label">Switch</div>
+    <div class="item"><div class="switch on"></div><div class="item-stack"><div class="item-label">Sync to Apollo</div><div class="item-sub">Auto-upload lab reports</div></div></div>
+    <div class="item"><div class="switch"></div><div class="item-stack"><div class="item-label">Public mode</div><div class="item-sub">Show without unlock</div></div></div>
+    <div class="item"><div class="switch on danger"></div><div class="item-stack"><div class="item-label">Allow emergency call</div><div class="item-sub">Anyone scanning can call</div></div></div>
+  </div>
+  <div class="row">
+    <div class="group-label">Checkbox</div>
+    <div class="item"><div class="check checked"></div><span class="item-label">Penicillin</span></div>
+    <div class="item"><div class="check checked"></div><span class="item-label">Aspirin</span></div>
+    <div class="item"><div class="check"></div><span class="item-label">Sulfa drugs</span></div>
+    <div class="item" style="opacity:0.5"><div class="check"></div><span class="item-label">Latex (disabled)</span></div>
+  </div>
+  <div class="row">
+    <div class="group-label">Radio</div>
+    <div class="item"><div class="radio checked"></div><span class="item-label">Male</span></div>
+    <div class="item"><div class="radio"></div><span class="item-label">Female</span></div>
+    <div class="item"><div class="radio"></div><span class="item-label">Other</span></div>
+  </div>
+</body></html>

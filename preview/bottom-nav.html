@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 32px; background: var(--canvas); display: flex; flex-direction: column; gap: 18px; align-items: center; }
+  /* Pill nav with internal segments */
+  .nav { display: inline-flex; align-items: center; background: #161512; border-radius: 999px; padding: 6px; gap: 4px; box-shadow: 0 8px 24px rgba(14,14,12,0.12); }
+  .nav-btn { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; color: #B5B3AB; cursor: pointer; transition: background 0.22s ease; }
+  .nav-btn svg { width: 20px; height: 20px; }
+  .nav-btn.active { background: #262522; color: #F4F2EC; }
+  .nav-fab { width: 52px; height: 52px; border-radius: 999px; background: #F4F2EC; color: #161512; display: grid; place-items: center; }
+  .nav-fab svg { width: 22px; height: 22px; }
+  /* Segmented public/private */
+  .seg { display: inline-flex; background: #161512; border-radius: 999px; padding: 6px; gap: 4px; }
+  .seg-item { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; color: #B5B3AB; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .seg-item.active { background: #F4F2EC; color: #0E0E0C; }
+  .seg-item svg { width: 14px; height: 14px; }
+</style></head>
+<body>
+  <div class="nav">
+    <div class="nav-btn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
+    <div class="nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+    <div style="width:48px"></div>
+    <div class="nav-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+  </div>
+  <div class="seg">
+    <div class="seg-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Public</div>
+    <div class="seg-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private</div>
+  </div>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-height: 130px; }
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+  .dot-watch { width: 6px; height: 6px; border-radius: 999px; background: #D69A1B; box-shadow: 0 0 0 4px rgba(214,154,27,0.18); }
+  .val { display: flex; align-items: baseline; gap: 4px; }
+  .num { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+  .unit { font-family: var(--font-mono); font-size: 11px; opacity: 0.7; }
+  svg { display: block; margin-top: auto; }
+</style></head>
+<body>
+  <div class="tile" style="background:#DCEDD7; color:#1F4A2C;">
+    <div class="head"><span class="label">Blood pressure</span></div>
+    <div class="val"><span class="num">118/76</span><span class="unit">mmHg</span></div>
+    <svg width="100%" height="32" viewBox="0 0 200 32" preserveAspectRatio="none">
+      <path d="M 0 16 L 33 12 L 66 22 L 100 14 L 133 18 L 166 26 L 200 22" fill="none" stroke="#2E8B5E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="200" cy="22" r="2.5" fill="#2E8B5E"/>
+    </svg>
+  </div>
+  <div class="tile" style="background:#F8E5A1; color:#5A4308;">
+    <div class="head"><span class="label">Fasting glucose</span><span class="dot-watch"></span></div>
+    <div class="val"><span class="num">112</span><span class="unit">mg/dL</span></div>
+    <svg width="100%" height="32" viewBox="0 0 200 32" preserveAspectRatio="none">
+      <path d="M 0 26 L 33 22 L 66 18 L 100 14 L 133 8 L 166 12 L 200 6" fill="none" stroke="#D69A1B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="200" cy="6" r="2.5" fill="#D69A1B"/>
+    </svg>
+  </div>
+</body></html>

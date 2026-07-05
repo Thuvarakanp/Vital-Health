@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: flex; flex-direction: column; gap: 12px; }
+  .field { background: #FFF; border: 1px solid #E8E4D8; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  .field svg { width: 18px; height: 18px; color: var(--ink-2); flex-shrink:0; }
+  .field input { border: none; outline: none; font-family: var(--font-body); font-size: 15px; flex: 1; background: transparent; color: var(--ink-1); }
+  .field label { display: block; font-size: 12px; color: var(--ink-2); font-weight: 500; }
+  .field.search { border-radius: 999px; padding: 11px 18px; background: #FFF; }
+  .field.focused { border-color: #0E0E0C; }
+  .stack { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .stack input { padding: 0; line-height: 1.2; }
+  .toggle { width: 44px; height: 26px; border-radius: 999px; background: #2E8B5E; position: relative; }
+  .toggle::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 999px; background: #FFF; }
+  .toggle.off { background: #D9D2C0; }
+  .toggle.off::after { left: 3px; right: auto; }
+</style></head>
+<body>
+  <div class="field search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input placeholder="Search medications, labs, doctors"/>
+  </div>
+  <div class="field focused">
+    <div class="stack">
+      <label>Full name</label>
+      <input value="Gnanasampanthar Vithuran" />
+    </div>
+  </div>
+  <div class="field">
+    <div class="stack">
+      <label>Date of birth</label>
+      <input value="14 Mar 1994" />
+    </div>
+    <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-2)">Age 32</span>
+  </div>
+  <div class="field">
+    <div class="stack" style="flex-direction:row;align-items:center;justify-content:space-between">
+      <div>
+        <label>Allow emergency call without unlock</label>
+        <div style="font-size:13px;color:var(--ink-2)">Anyone scanning your card can call</div>
+      </div>
+      <div class="toggle"></div>
+    </div>
+  </div>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 15px; border: none; cursor: pointer; transition: all 0.22s cubic-bezier(0.22,1,0.36,1); }
+  .btn-primary { background: #161512; color: #F4F2EC; }
+  .btn-secondary { background: #FFF; color: #0E0E0C; border: 1px solid #E8E4D8; }
+  .btn-ghost { background: transparent; color: #0E0E0C; }
+  .btn-emergency { background: #E14A3F; color: #FFF; box-shadow: 0 8px 20px rgba(225,74,63,0.28); }
+  .btn-sm { padding: 10px 16px; font-size: 13px; }
+  .icon { width: 16px; height: 16px; }
+</style></head>
+<body>
+  <div class="row">
+    <button class="btn btn-primary">Share emergency card<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></button>
+    <button class="btn btn-secondary">View profile</button>
+    <button class="btn btn-ghost">Cancel</button>
+    <button class="btn btn-emergency"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>Call emergency</button>
+  </div>
+  <div class="row">
+    <button class="btn btn-primary btn-sm">Scan</button>
+    <button class="btn btn-secondary btn-sm">Edit</button>
+    <button class="btn btn-secondary btn-sm">Convert</button>
+    <button class="btn btn-secondary btn-sm">Ask AI</button>
+  </div>
+</body></html>

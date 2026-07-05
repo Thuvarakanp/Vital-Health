@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Vital · HealthOS Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="../../colors_and_type.css"/>
+  <style>
+    html, body { margin: 0; padding: 0; background: #FFFFFF; min-height: 100vh; }
+    @keyframes hosLive {
+      0%   { box-shadow: 0 0 0 0 rgba(46,139,94,0.55); }
+      70%  { box-shadow: 0 0 0 8px rgba(46,139,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(46,139,94,0); }
+    }
+    button:hover { filter: brightness(0.97); }
+    aside::-webkit-scrollbar { width: 6px; }
+    aside::-webkit-scrollbar-thumb { background: #E8E4D8; border-radius: 999px; }
+
+    /* Responsive — hide preview on narrow */
+    @media (max-width: 1100px) {
+      .studio-preview { display: none; }
+    }
+    @media (max-width: 800px) {
+      .studio-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body data-screen-label="00 Vital · HealthOS Studio">
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="../mobile_app/components/Shared.jsx"></script>
+  <script type="text/babel" src="components/StudioTopBar.jsx"></script>
+  <script type="text/babel" src="components/StudioSidebar.jsx"></script>
+  <script type="text/babel" src="components/TokenEditors.jsx"></script>
+  <script type="text/babel" src="components/FoundationsEditors.jsx"></script>
+  <script type="text/babel" src="components/BrandEditors.jsx"></script>
+  <script type="text/babel" src="components/SchemaEditors.jsx"></script>
+  <script type="text/babel" src="components/ComponentDetail.jsx"></script>
+  <script type="text/babel" src="components/PreviewPane.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      const [section, setSection] = React.useState("brand");
+
+      const main = () => {
+        if (section && section.startsWith("cat:")) {
+          return <CategoryDetail category={section.slice(4)}/>;
+        }
+        switch (section) {
+          case "brand":           return <IdentityEditor/>;
+          case "logo":            return <LogoMarksEditor/>;
+          case "colors":          return <ColorEditor/>;
+          case "type":            return <TypeEditor/>;
+          case "icons":           return <IconLibraryEditor/>;
+          case "shadows":         return <ShadowsEditor/>;
+          case "spacing":         return <SpacingEditor/>;
+          case "motion":          return <MotionEditor/>;
+          case "components":      return <ComponentsEditor onSelect={(catName) => setSection(`cat:${catName}`)}/>;
+          case "profile-schema":  return <ProfileSchemaEditor/>;
+          case "admin-schema":    return <AdminSchemaEditor/>;
+          default: return (
+            <div style={{ padding: 48 }}>
+              <h1 style={{ fontFamily: "Bricolage Grotesque", fontWeight: 700, fontSize: 28,
+                letterSpacing: "-0.02em", margin: 0 }}>
+                {section.replace(/-/g," ").replace(/\b\w/g, c => c.toUpperCase())}
+              </h1>
+              <p style={{ color: "#6B6A63", fontSize: 14 }}>
+                This section is wired into the sidebar but the editor isn't built in this kit yet —
+                drop in the matching editor when ready.
+              </p>
+            </div>
+          );
+        }
+      };
+
+      return (
+        <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#FFFFFF" }}>
+          <StudioTopBar/>
+          <div style={{ display: "flex", flex: 1, minHeight: 0 }}>
+            <div className="studio-sidebar"><StudioSidebar active={section} onChange={setSection}/></div>
+            <main style={{ flex: 1, minWidth: 0, overflowY: "auto", background: "#FFFFFF" }}>
+              {main()}
+            </main>
+            <div className="studio-preview"><PreviewPane context={section}/></div>
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>

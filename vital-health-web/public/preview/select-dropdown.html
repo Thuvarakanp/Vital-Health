@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; gap: 16px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
+  .group-label { font-size: 10px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
+  /* Select */
+  .select { background: #FFFFFF; border: 1px solid #ECEAE4; border-radius: 14px;
+    padding: 10px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    font-family: var(--font-body); font-size: 14px; }
+  .select .value { flex: 1; }
+  .select svg { width: 14px; height: 14px; color: var(--ink-2); }
+  /* Dropdown menu */
+  .menu { background: #FFFFFF; border: 1px solid #ECEAE4; border-radius: 16px;
+    box-shadow: 0 16px 32px rgba(14,14,12,0.10);
+    padding: 4px; min-width: 220px; display: flex; flex-direction: column; gap: 1px; }
+  .menu-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+    border-radius: 10px; font-size: 13.5px; cursor: pointer; }
+  .menu-item:hover { background: #F6F4EF; }
+  .menu-item.active { background: #161512; color: #FFFFFF; }
+  .menu-item.danger { color: #E14A3F; }
+  .menu-item svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .menu-separator { height: 1px; background: #ECEAE4; margin: 4px 8px; }
+  .menu-shortcut { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+  .menu-header { font-size: 10px; font-weight: 600; color: var(--ink-2);
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px 2px; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="col" style="flex: 0 0 240px">
+      <div class="group-label">Select</div>
+      <div class="select"><span class="value">A+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <div class="select" style="border-color: #0E0E0C;"><span class="value">Penicillin · Severe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <div class="select" style="opacity: 0.5; background: #F6F4EF;"><span class="value" style="color: var(--ink-3);">Select clinic…</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+    </div>
+    <div class="col" style="flex: 0 0 260px">
+      <div class="group-label">Dropdown menu</div>
+      <div class="menu">
+        <div class="menu-header">Profile</div>
+        <div class="menu-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Edit details
+          <span class="menu-shortcut">⌘E</span>
+        </div>
+        <div class="menu-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Share card
+          <span class="menu-shortcut">⌘S</span>
+        </div>
+        <div class="menu-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          Scan QR
+        </div>
+        <div class="menu-separator"></div>
+        <div class="menu-item danger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14H7L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          Delete profile
+        </div>
+      </div>
+    </div>
+  </div>
+</body></html>

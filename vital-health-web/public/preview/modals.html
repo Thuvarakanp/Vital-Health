@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 32px; background: var(--canvas-sunk); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .modal { background: #FFFFFF; border-radius: 24px; padding: 24px;
+    box-shadow: 0 16px 32px rgba(14,14,12,0.10); display: flex; flex-direction: column; gap: 16px; }
+  .modal-head { display: flex; align-items: flex-start; gap: 12px; }
+  .modal-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; color: #FFFFFF; }
+  .modal-icon svg { width: 18px; height: 18px; }
+  .modal-icon.danger { background: #E14A3F; }
+  .modal-icon.info { background: #2F6FCE; }
+  .modal-title { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; line-height: 1.2; }
+  .modal-body { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .btn { padding: 10px 16px; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 13px; border: none; cursor: pointer; }
+  .btn-cancel { background: transparent; color: var(--ink-1); }
+  .btn-cancel:hover { background: #F6F4EF; }
+  .btn-confirm { background: #161512; color: #FFFFFF; }
+  .btn-destructive { background: #E14A3F; color: #FFFFFF; }
+</style></head>
+<body>
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-icon danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14H7L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+      </div>
+      <div>
+        <div class="modal-title">Delete profile?</div>
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-top: 4px;">Amma · 54% complete</div>
+      </div>
+    </div>
+    <div class="modal-body">This permanently removes Amma's medical record, including 4 lab reports and 3 medications. Active emergency links will stop working in 30 seconds.</div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel">Cancel</button>
+      <button class="btn btn-destructive">Delete profile</button>
+    </div>
+  </div>
+
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-icon info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+      </div>
+      <div>
+        <div class="modal-title">Apollo wants to access your record</div>
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-top: 4px;">Dr. K. Iyer · expires in 24 h</div>
+      </div>
+    </div>
+    <div class="modal-body">They'll see your allergies, conditions, current medications, and the latest 5 lab reports. You can revoke access any time.</div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel">Decline</button>
+      <button class="btn btn-confirm">Approve for 24 h</button>
+    </div>
+  </div>
+</body></html>

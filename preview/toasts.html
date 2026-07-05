@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: flex; flex-direction: column; gap: 12px; }
+  .toast { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px;
+    background: #FFFFFF; border: 1px solid #ECEAE4;
+    box-shadow: 0 16px 32px rgba(14,14,12,0.08); }
+  .toast-icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #FFFFFF; flex-shrink: 0; }
+  .toast-icon svg { width: 16px; height: 16px; }
+  .toast-body { flex: 1; min-width: 0; }
+  .toast-title { font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+  .toast-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .toast-action { background: transparent; border: none; color: #0E0E0C; font-family: var(--font-display); font-weight: 600; font-size: 12px; cursor: pointer; padding: 6px 10px; border-radius: 999px; }
+  .toast-action:hover { background: #F6F4EF; }
+  .toast-close { background: transparent; border: none; color: var(--ink-3); cursor: pointer; padding: 4px; }
+  .toast-close svg { width: 14px; height: 14px; }
+
+  /* Dark variant */
+  .toast-dark { background: #161512; color: #FFFFFF; border-color: #161512; }
+  .toast-dark .toast-sub { color: #B5B3AB; }
+  .toast-dark .toast-action { color: #FFFFFF; }
+  .toast-dark .toast-action:hover { background: rgba(255,255,255,0.08); }
+</style></head>
+<body>
+  <div class="toast">
+    <div class="toast-icon" style="background: #2E8B5E;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="toast-body">
+      <div class="toast-title">Allergy added</div>
+      <div class="toast-sub">Penicillin · Severe is now on your emergency card.</div>
+    </div>
+    <button class="toast-action">Undo</button>
+  </div>
+
+  <div class="toast">
+    <div class="toast-icon" style="background: #2F6FCE;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    </div>
+    <div class="toast-body">
+      <div class="toast-title">Apollo Hospital added a lab report</div>
+      <div class="toast-sub">HbA1c · 5.8% — in range</div>
+    </div>
+    <button class="toast-action">View</button>
+  </div>
+
+  <div class="toast" style="background: #FBE5E1; border-color: #FBE5E1;">
+    <div class="toast-icon" style="background: #E14A3F;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="toast-body">
+      <div class="toast-title" style="color: #5A1410;">Metformin refill needed</div>
+      <div class="toast-sub" style="color: #5A1410; opacity: 0.78;">4 days left · last filled 9 May</div>
+    </div>
+    <button class="toast-action" style="background: #E14A3F; color: #FFFFFF;">Refill</button>
+  </div>
+
+  <div class="toast toast-dark">
+    <div class="toast-icon" style="background: #2E2A22;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#D9B45F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 5 5 5-8 5 8 5-5-2 12H4z"/></svg>
+    </div>
+    <div class="toast-body">
+      <div class="toast-title">Pro upgrade activated</div>
+      <div class="toast-sub">Your NFC card ships tomorrow.</div>
+    </div>
+    <button class="toast-close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</body></html>

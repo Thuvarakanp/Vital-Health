@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Vital — Logo animation</title>
+  <link rel="stylesheet" href="../colors_and_type.css"/>
+  <style>
+    :root { --bg: #16161A; --fg: #D4FF3F; --paper: #FBF8F1; }
+    body { margin: 0; min-height: 100vh; background: var(--bg);
+      color: var(--paper); font-family: 'Bricolage Grotesque', sans-serif;
+      display: grid; grid-template-rows: auto 1fr auto; transition: background 0.4s; }
+    .topbar { display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 28px; }
+    .topbar .name { font-weight: 700; font-size: 14px; letter-spacing: -0.005em; }
+    .topbar .name span { color: var(--fg); }
+    .topbar a { color: currentColor; opacity: 0.6; text-decoration: none; font-size: 12px; }
+    .stage { display: grid; place-items: center; padding: 32px 24px; position: relative; }
+    .glow { position: absolute; width: 720px; height: 720px; border-radius: 999px;
+      pointer-events: none; filter: blur(40px); opacity: 0.5;
+      background: radial-gradient(circle, color-mix(in srgb, var(--fg) 28%, transparent), transparent 60%);
+      animation: breathe 3.6s ease-in-out infinite; }
+    @keyframes breathe { 0%,100%{opacity:0.35;transform:scale(0.92)} 50%{opacity:0.6;transform:scale(1.05)} }
+    .logo-wrap { position: relative; width: clamp(280px, 56vw, 460px); aspect-ratio: 1;
+      z-index: 1; }
+
+    .tagline { position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--fg); font-weight: 700; white-space: nowrap; }
+
+    .controls { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 6px; background: rgba(31,31,38,0.85); backdrop-filter: blur(12px);
+      padding: 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); z-index: 2; }
+    .controls button { background: transparent; border: none; color: #B5B3AB; padding: 8px 14px;
+      border-radius: 999px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 12px; }
+    .controls button.active { background: var(--fg); color: var(--bg); }
+
+    .meta { padding: 8px 28px 24px; display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; max-width: 1000px; margin: 0 auto; width: 100%; }
+    .stat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 12px 14px; }
+    .stat-lbl { font-size: 9px; opacity: 0.5; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+    .stat-val { font-weight: 700; font-size: 14px; margin-top: 4px; letter-spacing: -0.005em; }
+    body.paper .stat { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.08); }
+    body.lime  .stat { background: rgba(0,0,0,0.08); border-color: rgba(0,0,0,0.12); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="name">Vital <span>Health</span></div>
+    <a href="../README.md">↩ Back</a>
+  </header>
+
+  <main class="stage">
+    <div class="glow"></div>
+    <div class="logo-wrap">
+      <svg id="vital" viewBox="0 0 132 132" fill="none" style="width:100%;height:100%;
+        filter: drop-shadow(0 0 24px rgba(212,255,63,0.18));">
+        <rect id="bg" width="132" height="132" rx="36" fill="#16161A"/>
+
+        <!-- The mark — ALWAYS VISIBLE -->
+        <path id="plus"
+          d="M55.5 35C57.1569 35 58.5 36.3431 58.5 38V63.5H63.4824L67.1768 54.4336L67.3193 54.1191C68.8464 51.0827 73.3022 51.2636 74.5781 54.4141L74.6953 54.7383L80.4385 72.9258L84.6621 63.1602C85.7481 60.6489 88.9556 59.9649 90.9707 61.7402L91.1621 61.9199L97.1211 67.8789C98.2927 69.0505 98.2927 70.9495 97.1211 72.1211C95.9495 73.2927 94.0505 73.2927 92.8789 72.1211L89 68.2422L83.8174 80.2295C82.3476 83.6283 77.4471 83.3777 76.332 79.8467L70.6416 61.8291L68.5322 67.0088C67.9186 68.5149 66.4535 69.5 64.8271 69.5H58.5V94C58.5 95.6569 57.1569 97 55.5 97C53.8431 97 52.5 95.6569 52.5 94V69.5H37C35.3431 69.5 34 68.1569 34 66.5C34 64.8431 35.3431 63.5 37 63.5H52.5V38C52.5 36.3431 53.8431 35 55.5 35Z"
+          fill="#D4FF3F"/>
+
+        <!-- Bright pulse dot traveling the ECG line -->
+        <circle id="dot" r="3" fill="#FFFFFF" opacity="0"
+          style="filter: drop-shadow(0 0 8px #FFFFFF) drop-shadow(0 0 16px #D4FF3F);"/>
+
+        <!-- Sparkle always visible, gently rotating/scaling -->
+        <g id="sparkle" transform="translate(88 53)" style="transform-origin: 88px 53px;">
+          <path d="M0 -4.75C0.3137 -4.75 0.5941 -4.5548 0.7031 -4.2607L0.998 -3.4639C1.4084 -2.355 1.5484 -2.0239 1.7861 -1.7861C2.0239 -1.5484 2.3549 -1.4084 3.4639 -0.998L4.2607 -0.7031C4.5548 -0.5941 4.75 -0.3137 4.75 0C4.75 0.3137 4.5548 0.5941 4.2607 0.7031L3.4639 0.998C2.355 1.4084 2.0239 1.5484 1.7861 1.7861C1.5484 2.0239 1.4084 2.355 0.998 3.4639L0.7031 4.2607C0.5941 4.5548 0.3137 4.75 0 4.75C-0.3137 4.75 -0.5941 4.5548 -0.7031 4.2607L-0.998 3.4639C-1.4084 2.355 -1.5484 2.0239 -1.7861 1.7861C-2.0239 1.5484 -2.355 1.4084 -3.4639 0.998L-4.2607 0.7031C-4.5548 0.5941 -4.75 0.3137 -4.75 0C-4.75 -0.3137 -4.5548 -0.5941 -4.2607 -0.7031L-3.4639 -0.998C-2.3549 -1.4084 -2.0239 -1.5484 -1.7861 -1.7861C-1.5484 -2.0239 -1.4084 -2.3549 -0.998 -3.4639L-0.7031 -4.2607L-0.6543 -4.3662C-0.5233 -4.6005 -0.2744 -4.75 0 -4.75Z"
+            fill="#D4FF3F"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="tagline">Your health, always with you.</div>
+
+    <div class="controls">
+      <button class="active" data-bg="ink">On ink</button>
+      <button data-bg="paper">On paper</button>
+      <button data-bg="lime">On lime</button>
+    </div>
+  </main>
+
+  <section class="meta">
+    <div class="stat"><div class="stat-lbl">Loop</div><div class="stat-val">2.4 s</div></div>
+    <div class="stat"><div class="stat-lbl">Mark</div><div class="stat-val">Always visible</div></div>
+    <div class="stat"><div class="stat-lbl">Sweep</div><div class="stat-val">ECG pulse dot</div></div>
+    <div class="stat"><div class="stat-lbl">Sparkle</div><div class="stat-val">Twinkle + rotate</div></div>
+  </section>
+
+  <script>
+    // JS-driven so iframe throttling doesn't kill it.
+    const plus = document.getElementById('plus');
+    const dot = document.getElementById('dot');
+    const sparkle = document.getElementById('sparkle');
+    const bg = document.getElementById('bg');
+
+    // ECG polyline — clean path along the heartbeat shape
+    const ecg = [[37,66.5],[52,66.5],[62,66.5],[67,56],[71,64],[76,80],[82,60],[89,68],[97,66.5]];
+    function ecgAt(t){
+      const segs=[]; let total=0;
+      for(let i=0;i<ecg.length-1;i++){const [ax,ay]=ecg[i],[bx,by]=ecg[i+1];const len=Math.hypot(bx-ax,by-ay);segs.push(len);total+=len;}
+      let d=t*total;
+      for(let i=0;i<segs.length;i++){
+        if(d<=segs[i]){const p=d/segs[i],[ax,ay]=ecg[i],[bx,by]=ecg[i+1];return [ax+(bx-ax)*p, ay+(by-ay)*p];}
+        d-=segs[i];
+      }
+      return ecg[ecg.length-1];
+    }
+
+    const DUR = 2400;
+    function frame(t) {
+      const p = (t % DUR) / DUR;
+
+      // ECG sweep — runs the full loop, fades in/out at edges
+      const [x, y] = ecgAt(p);
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      let dotOp = 1;
+      if (p < 0.05) dotOp = p / 0.05;
+      else if (p > 0.95) dotOp = (1 - p) / 0.05;
+      dot.style.opacity = dotOp;
+
+      // Plus subtly pulses brightness (alpha 0.85 → 1)
+      const pulse = 0.85 + Math.sin(p * Math.PI * 2) * 0.075 + 0.075;
+      plus.style.opacity = pulse;
+
+      // Sparkle: rotate continuously, scale twinkle on a half-loop
+      const rot = (t / 30) % 360;
+      const twinkle = 1 + Math.sin(p * Math.PI * 4) * 0.15;
+      sparkle.setAttribute('transform', `translate(88 53) rotate(${rot}) scale(${twinkle})`);
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // Backdrop swap
+    const PAL = {
+      ink:   { bg:"#16161A", fg:"#D4FF3F", body:"#16161A", paper:"#FBF8F1", cls:"" },
+      paper: { bg:"#FBF8F1", fg:"#16161A", body:"#FBF8F1", paper:"#16161A", cls:"paper" },
+      lime:  { bg:"#D4FF3F", fg:"#16161A", body:"#D4FF3F", paper:"#16161A", cls:"lime" },
+    };
+    document.querySelectorAll('.controls button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const v = PAL[btn.dataset.bg];
+        document.documentElement.style.setProperty('--bg', v.bg);
+        document.documentElement.style.setProperty('--fg', v.fg);
+        document.documentElement.style.setProperty('--paper', v.paper);
+        document.body.className = v.cls;
+        bg.setAttribute('fill', v.bg);
+        plus.setAttribute('fill', v.fg);
+        sparkle.querySelector('path').setAttribute('fill', v.fg);
+        dot.setAttribute('fill', v.bg === "#16161A" ? "#FFFFFF" : "#FFFFFF");
+        document.querySelector('svg').style.filter =
+          v.cls === "lime" ? "none" : `drop-shadow(0 0 24px ${v.fg}33)`;
+      });
+    });
+  </script>
+</body>
+</html>

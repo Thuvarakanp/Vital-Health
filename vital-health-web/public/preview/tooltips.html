@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 48px 32px; background: var(--canvas); display: flex; gap: 28px; flex-wrap: wrap; }
+  .anchor { background: #FFFFFF; border: 1px solid #ECEAE4; padding: 8px 12px; border-radius: 999px;
+    font-family: var(--font-display); font-weight: 600; font-size: 12px; position: relative; }
+  /* Tooltip */
+  .tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    background: #161512; color: #FFFFFF; padding: 6px 10px; border-radius: 8px;
+    font-family: var(--font-display); font-weight: 500; font-size: 11px; white-space: nowrap;
+    box-shadow: 0 8px 16px rgba(14,14,12,0.18); }
+  .tip::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border: 5px solid transparent; border-top-color: #161512; }
+  /* Side tooltip with rich content */
+  .tip-rich { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%);
+    background: #FFFFFF; border: 1px solid #ECEAE4; padding: 12px 14px; border-radius: 12px;
+    box-shadow: 0 16px 32px rgba(14,14,12,0.10); min-width: 200px; }
+  .tip-title { font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+  .tip-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+  .tip-mono { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); margin-top: 4px; letter-spacing: 0.06em; }
+  .kbd { font-family: var(--font-mono); font-size: 10px; background: rgba(255,255,255,0.15);
+    padding: 1px 5px; border-radius: 4px; margin-left: 6px; }
+</style></head>
+<body>
+  <div class="anchor">
+    Save
+    <div class="tip">Save changes <span class="kbd">⌘S</span></div>
+  </div>
+  <div class="anchor">
+    🩸 A+
+    <div class="tip-rich">
+      <div class="tip-title">Blood type · A+</div>
+      <div class="tip-sub">Last confirmed by Apollo Hospital</div>
+      <div class="tip-mono">12 OCT 2026 · 10:32</div>
+    </div>
+  </div>
+  <div class="anchor" style="background: #FBE5E1; color: #5A1410; border-color: #FBE5E1;">
+    Penicillin
+    <div class="tip" style="background: #E14A3F;">
+      Severe · Avoid β-lactams
+    </div>
+  </div>
+</body></html>

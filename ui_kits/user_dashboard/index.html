@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Vital · HealthOS Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="../../colors_and_type.css"/>
+  <style>
+    html, body { margin: 0; padding: 0; background: #FFFFFF; min-height: 100vh; }
+    #root { min-height: 100vh; }
+
+    /* Keyframes — semantic motion only */
+    @keyframes hosLive {
+      0%   { box-shadow: 0 0 0 0 rgba(46,139,94,0.55); }
+      70%  { box-shadow: 0 0 0 8px rgba(46,139,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(46,139,94,0); }
+    }
+
+    /* Sidebar scrollbar styling */
+    aside::-webkit-scrollbar { width: 6px; }
+    aside::-webkit-scrollbar-thumb { background: #E8E4D8; border-radius: 999px; }
+
+    button:hover { filter: brightness(0.97); }
+
+    /* ───────── responsive ───────── */
+    @media (max-width: 1180px) {
+      /* Bento collapses to single column */
+      .dash-bento { grid-template-columns: 1fr !important; }
+      .dash-side  { position: static !important; top: auto !important; }
+      .dash-conditions-labs { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 1024px) {
+      /* Vitals row 2 columns instead of 4 */
+      .dash-vitals { grid-template-columns: repeat(2, 1fr) !important; }
+      /* Profiles row stacks */
+      .dash-profiles { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+    @media (max-width: 880px) {
+      /* Collapse sidebar to icon-only drawer */
+      .dash-sidebar { display: none !important; }
+      .dash-content { padding: 16px !important; }
+      /* Hero greeting size shrinks */
+      .dash-hero h1 { font-size: 30px !important; }
+      .dash-hero { grid-template-columns: 1fr !important; }
+      .dash-hero-ring { justify-self: flex-start !important; }
+      /* Topbar wraps */
+      .dash-topbar { flex-wrap: wrap !important; padding: 12px 16px !important; }
+      .dash-topbar .dash-search { order: 99; flex-basis: 100%; max-width: none !important; margin-left: 0 !important; }
+    }
+    @media (max-width: 640px) {
+      .dash-vitals { grid-template-columns: 1fr !important; }
+      .dash-profiles { grid-template-columns: 1fr !important; }
+      .dash-topbar button[data-cta="scan"] { display: none !important; }
+    }
+  </style>
+</head>
+<body data-screen-label="00 User dashboard">
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="../mobile_app/components/Shared.jsx"></script>
+  <script type="text/babel" src="components/Sidebar.jsx"></script>
+  <script type="text/babel" src="components/Hero.jsx"></script>
+  <script type="text/babel" src="components/VitalsPanel.jsx"></script>
+  <script type="text/babel" src="components/HealthPanels.jsx"></script>
+  <script type="text/babel" src="components/SideAndPanels.jsx"></script>
+
+  <script type="text/babel">
+    function App() {
+      const [nav, setNav] = React.useState("overview");
+      const titles = {
+        overview:    "Overview",
+        card:        "My health card",
+        allergies:   "Allergies",
+        conditions:  "Conditions",
+        medications: "Medications",
+        labs:        "Lab reports",
+        vitals:      "Vitals",
+        hospitals:   "Hospitals",
+        insurance:   "Insurance",
+        people:      "Profiles",
+        share:       "Share & privacy",
+        settings:    "Settings",
+      };
+
+      return (
+        <div style={{ display: "flex", background: "#FFFFFF", minHeight: "100vh" }}>
+          <div className="dash-sidebar"><DashSidebar active={nav} onChange={setNav} completion={78}/></div>
+          <main style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
+            <DashTopBar title={titles[nav]}/>
+            <div className="dash-content" style={{ padding: "20px 32px 64px", display: "flex", flexDirection: "column", gap: 16, maxWidth: 1280 }}>
+              <DashHero name="Vithuran"/>
+              <div className="dash-vitals-wrap">
+                <VitalsPanel/>
+              </div>
+              <div className="dash-bento" style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 16, alignItems: "flex-start" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
+                  <AllergiesPanel/>
+                  <MedicationsPanel/>
+                  <div className="dash-conditions-labs" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                    <ConditionsPanel/>
+                    <LabsPanel/>
+                  </div>
+                  <ConnectionsPanel/>
+                </div>
+                <div className="dash-side" style={{ display: "flex", flexDirection: "column", gap: 16, position: "sticky", top: 90, minWidth: 0 }}>
+                  <SharePanel/>
+                  <ProfilesPanel/>
+                  <ActivityPanel/>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>

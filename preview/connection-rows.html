@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--canvas); display: flex; flex-direction: column; gap: 6px; }
+  .row { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; padding: 10px 4px; align-items: center; border-bottom: 1px solid #ECE9E1; }
+  .row:last-child { border-bottom: none; }
+  .logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+  .name { font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+  .sub { font-size: 11px; color: var(--ink-2); }
+  .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .ok { background: #DCEDD7; color: #1F4A2C; }
+  .pending { background: #F8E5A1; color: #5A4308; }
+  .chev { color: #A8A69D; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="logo" style="background:#FBE5E1; color:#5A1410">AH</div>
+    <div><div class="name">Apollo Hospital</div><div class="sub">Hospital · Chennai</div></div>
+    <span class="pill ok">● Connected</span>
+    <span class="chev">›</span>
+  </div>
+  <div class="row">
+    <div class="logo" style="background:#DCEDD7; color:#1F4A2C">★</div>
+    <div><div class="name">Star Health</div><div class="sub">Insurance · Ends 2027</div></div>
+    <span class="pill ok">● Connected</span>
+    <span class="chev">›</span>
+  </div>
+  <div class="row">
+    <div class="logo" style="background:#F8E5A1; color:#5A4308">M</div>
+    <div><div class="name">Medplus</div><div class="sub">Pharmacy · Anna Nagar</div></div>
+    <span class="pill pending">○ Pending</span>
+    <span class="chev">›</span>
+  </div>
+</body></html>

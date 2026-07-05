@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--canvas);
+    background-image: linear-gradient(to right, rgba(14,14,12,0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(14,14,12,0.05) 1px, transparent 1px);
+    background-size: 8px 8px; }
+  .panel { background: rgba(255,255,255,0.92); border-radius: 12px; padding: 16px 18px; }
+  .row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .box { background: var(--surface-dark); border-radius: 4px; }
+  .half { background: repeating-linear-gradient(45deg, var(--surface-dark) 0 4px, #FFFFFF 4px 8px); border: 1px solid var(--surface-dark); }
+  .name { font-size: 11px; font-weight: 600; color: var(--ink-1); font-family: var(--font-display); }
+  .lbl  { font-family: var(--font-mono); font-size: 10px; color: var(--ink-2); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-dark); color: #fff;
+    padding: 3px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+</style></head>
+<body>
+  <div class="panel">
+    <div><span class="badge">8px grid</span></div>
+    <div class="row">
+      <div class="col"><div class="box half" style="width:4px;height:4px"></div><div class="name">0.5<small style="color:#D69A1B">½</small></div><div class="lbl">4</div></div>
+      <div class="col"><div class="box" style="width:8px;height:8px"></div><div class="name">1</div><div class="lbl">8</div></div>
+      <div class="col"><div class="box" style="width:16px;height:16px"></div><div class="name">2</div><div class="lbl">16</div></div>
+      <div class="col"><div class="box" style="width:24px;height:24px"></div><div class="name">3</div><div class="lbl">24</div></div>
+      <div class="col"><div class="box" style="width:32px;height:32px"></div><div class="name">4</div><div class="lbl">32</div></div>
+      <div class="col"><div class="box" style="width:40px;height:40px"></div><div class="name">5</div><div class="lbl">40</div></div>
+      <div class="col"><div class="box" style="width:48px;height:48px"></div><div class="name">6</div><div class="lbl">48</div></div>
+      <div class="col"><div class="box" style="width:64px;height:64px"></div><div class="name">8</div><div class="lbl">64</div></div>
+      <div class="col"><div class="box" style="width:80px;height:80px"></div><div class="name">10</div><div class="lbl">80</div></div>
+    </div>
+  </div>
+</body></html>

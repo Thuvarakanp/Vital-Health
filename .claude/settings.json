@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "PowerShell(Start-Process 'http://localhost:3000/studio')",
+      "Bash(py -m http.server 8765 --bind 127.0.0.1)",
+      "PowerShell(Start-Process 'http://localhost:3000/admin')",
+      "PowerShell(Start-Process 'http://127.0.0.1:8765/ui_kits/mobile_app/index.html')",
+      "Bash(curl -s -o /dev/null -w \"landing: %{http_code}\\\\n\" --max-time 6 http://localhost:3000/)",
+      "PowerShell(Start-Process 'http://localhost:3000/')",
+      "PowerShell(Start-Process 'http://localhost:8081')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" --max-time 15 http://localhost:8081/)",
+      "Bash(curl -s -o /dev/null -w \"dashboard: %{http_code}\\\\n\" --max-time 8 http://localhost:3000/dashboard)",
+      "PowerShell(Start-Process 'http://localhost:3000/dashboard')"
+    ]
+  }
+}

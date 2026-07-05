@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 32px; background: var(--canvas); }
+  .row { display: flex; gap: 28px; align-items: flex-end; }
+  .col { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .tile { width: 160px; height: 90px; background: var(--surface); border-radius: 18px; }
+  .nav { background: #161512; box-shadow: 0 8px 24px rgba(14,14,12,0.12); border-radius: 999px; }
+  .fab { background: #E14A3F; border-radius: 999px; width: 90px; height: 90px; box-shadow: 0 12px 28px rgba(225,74,63,0.32); }
+  .name { font-family: var(--font-display); font-weight: 600; font-size: 13px; }
+  .val { font-family: var(--font-mono); font-size: 10px; color: var(--ink-2); text-align: center; }
+  .border-only { border: 1px solid var(--border); }
+</style></head>
+<body>
+  <div class="row">
+    <div class="col"><div class="tile border-only"></div><div class="name">Card (border only)</div><div class="val">no shadow</div></div>
+    <div class="col"><div class="tile nav"></div><div class="name">Nav float</div><div class="val">0 8 24 rgba(14,14,12,.12)</div></div>
+    <div class="col"><div class="fab"></div><div class="name">Emergency FAB</div><div class="val">0 12 28 rgba(225,74,63,.32)</div></div>
+  </div>
+</body></html>

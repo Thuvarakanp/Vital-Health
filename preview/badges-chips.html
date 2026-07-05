@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--canvas); display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .blood { width: 64px; height: 64px; border-radius: 18px; background: #FBE5E1; display:grid; place-items:center; color: #E14A3F; font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+  .chip-default { background: var(--surface); border: 1px solid var(--border); color: var(--ink-1); }
+  .chip-mild { background: #DCEDD7; color: #1F4A2C; }
+  .chip-mod { background: #F8E5A1; color: #5A4308; }
+  .chip-sev { background: #FBE5E1; color: #5A1410; }
+  .chip-pro { background: #2E2A22; color: #D9B45F; }
+  .chip-tag { background: var(--canvas-sunk); color: var(--ink-2); padding: 4px 10px; font-size: 12px; }
+  .dot { width: 6px; height: 6px; border-radius: 999px; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="blood">A+</div>
+    <div class="blood" style="background:#DCEDD7;color:#1F4A2C">O−</div>
+    <div class="blood" style="background:#CDE7F1;color:#14425A">B+</div>
+    <div class="blood" style="background:#DCD3F0;color:#341A6E">AB+</div>
+  </div>
+  <div class="row">
+    <span class="chip chip-default">Penicillin</span>
+    <span class="chip chip-mild"><span class="dot" style="background:#2E8B5E"></span>Mild</span>
+    <span class="chip chip-mod"><span class="dot" style="background:#D69A1B"></span>Moderate</span>
+    <span class="chip chip-sev"><span class="dot" style="background:#E14A3F"></span>Severe</span>
+    <span class="chip chip-pro">PRO</span>
+    <span class="chip chip-tag">#shopping</span>
+    <span class="chip chip-tag">#planning</span>
+  </div>
+</body></html>

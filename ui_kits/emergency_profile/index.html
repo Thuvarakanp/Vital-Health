@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Vital · HealthOS Emergency · Vithuran G.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="../../colors_and_type.css"/>
+  <style>
+    :root {
+      --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--canvas); margin: 0; min-height: 100vh; }
+
+    .page { max-width: 760px; margin: 0 auto; padding: 24px 20px 120px; }
+
+    /* reveal entrance — fade-up handled by JS to bypass iframe throttling */
+    .reveal { opacity: 1; }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; gap: 10px; padding: 4px 4px 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.005em; }
+    .brand-sub  { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 1px; }
+    .live { margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+      background: #FFF; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px;
+      font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.06em; color: var(--healthy-ink); }
+    .live-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--healthy);
+      box-shadow: 0 0 0 0 rgba(46,139,94,0.55);
+      animation: hosLive 1.8s var(--reveal-ease) infinite; }
+
+    .eyebrow { font-family: var(--font-display); font-weight: 500; font-size: 13px;
+      color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+
+    /* HERO — bento style */
+    .hero { display: grid; grid-template-columns: 1fr 220px; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 600px) { .hero { grid-template-columns: 1fr 150px; } }
+
+    .hero-card {
+      background: #FFF; border: 1px solid var(--border); border-radius: 28px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .hero-name {
+      font-family: var(--font-display); font-weight: 700; font-size: 42px;
+      letter-spacing: -0.025em; line-height: 1.0; color: var(--ink-1);
+    }
+    @media (max-width: 600px) { .hero-name { font-size: 30px; } }
+    .hero-meta { color: var(--ink-2); font-size: 14px; margin-top: 8px; }
+    .hero-stamp { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; margin-top: 10px; }
+
+    /* BIG blood badge */
+    .blood-tile {
+      background: var(--emergency-bg); color: var(--emergency); border-radius: 28px; padding: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      animation: hosGlow 4s ease-in-out infinite;
+    }
+    .blood-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; opacity: 0.65; }
+    .blood-value { font-family: var(--font-display); font-weight: 800; font-size: 96px;
+      letter-spacing: -0.05em; line-height: 0.9; margin-top: 6px; }
+    @media (max-width: 600px) { .blood-value { font-size: 68px; } }
+    .blood-rh { position: absolute; bottom: 16px; right: 18px;
+      font-family: var(--font-mono); font-size: 10px; opacity: 0.55; }
+
+    /* ALLERGIES — severe full-bleed */
+    .severe-card {
+      background: var(--emergency-bg); color: var(--emergency-ink); border-radius: 26px;
+      padding: 24px 28px; position: relative; overflow: hidden; margin-top: 8px;
+    }
+    .severe-card::after {
+      content: ""; position: absolute; inset: -50px;
+      background: radial-gradient(circle at 90% 110%, rgba(225,74,63,0.18), transparent 55%);
+      pointer-events: none;
+      animation: hosBreathe 5s ease-in-out infinite;
+    }
+    .severe-badge {
+      position: absolute; top: 24px; right: 24px;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--emergency); color: #FFF; padding: 6px 13px; border-radius: 999px;
+      font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.06em;
+    }
+    .severe-badge::before {
+      content: ""; width: 6px; height: 6px; border-radius: 999px; background: #FFF;
+      animation: hosHeart 0.9s var(--reveal-ease) infinite;
+    }
+    .severe-name { font-family: var(--font-display); font-weight: 800; font-size: 56px;
+      letter-spacing: -0.03em; line-height: 0.95; color: var(--emergency-ink); margin-top: 6px; }
+    @media (max-width: 600px) { .severe-name { font-size: 40px; } }
+    .severe-react { font-size: 15px; color: var(--emergency-ink); opacity: 0.78; margin-top: 14px; max-width: 480px; }
+
+    .mild-row {
+      background: #FFF; border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px 18px; margin-top: 10px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .mild-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--warning); }
+    .mild-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+    .mild-react { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+    .mild-tag {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
+      background: var(--warning-bg); color: var(--warning-ink);
+      padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+
+    /* CONDITIONS + MEDS grid */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+    .card { border-radius: 22px; padding: 20px; }
+    .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .card-ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: #FFF; }
+    .card-ico svg { width: 16px; height: 16px; }
+    .card-title { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.005em; }
+
+    .card.conditions { background: var(--healthy-bg); color: var(--healthy-ink); }
+    .card.conditions .card-ico { background: var(--healthy); }
+    .condition-list { display: flex; flex-direction: column; gap: 8px; }
+    .condition-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(31,74,44,0.15);
+      font-family: var(--font-display); font-weight: 600; font-size: 16px;
+    }
+    .condition-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .condition-year { font-family: var(--font-mono); font-size: 11px; opacity: 0.6; font-weight: 400; }
+
+    .card.meds { background: var(--sky); color: var(--sky-ink); }
+    .card.meds .card-ico { background: var(--info); }
+    .med-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 8px 0; font-size: 15px;
+      border-bottom: 1px solid rgba(20,66,90,0.13);
+    }
+    .med-row:last-child { border-bottom: none; }
+    .med-nm { font-family: var(--font-display); font-weight: 600; }
+    .med-dose { font-family: var(--font-mono); font-size: 12px; opacity: 0.85; }
+
+    /* CONTACT card */
+    .contact {
+      background: var(--butter); color: var(--butter-ink); border-radius: 26px;
+      padding: 20px; margin-top: 14px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .contact-avatar { width: 56px; height: 56px; border-radius: 18px;
+      background: rgba(255,255,255,0.65); display: grid; place-items: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 18px; flex-shrink: 0; }
+    .contact-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.005em; }
+    .contact-rel  { font-size: 13px; opacity: 0.72; margin-top: 2px; }
+    .contact-num  { font-family: var(--font-mono); font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+    /* FLOATING CTA (hold-to-call) */
+    .cta-bar {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      display: flex; gap: 12px; align-items: center;
+      background: #161512; color: var(--ink-inverse);
+      border-radius: 999px; padding: 8px 8px 8px 22px;
+      box-shadow: 0 16px 36px rgba(14,14,12,0.22);
+      z-index: 50;
+      max-width: calc(100% - 24px);
+    }
+    .cta-stack { display: flex; flex-direction: column; }
+    .cta-label { font-family: var(--font-display); font-weight: 600; font-size: 13px; line-height: 1.1; }
+    .cta-sub { font-size: 10px; color: var(--ink-inverse-2); letter-spacing: 0.04em; }
+    .call-btn {
+      position: relative; background: var(--emergency); color: #FFF; border: none;
+      border-radius: 999px; padding: 12px 24px;
+      font-family: var(--font-display); font-weight: 600; font-size: 14px;
+      display: inline-flex; align-items: center; gap: 10px;
+      cursor: pointer; overflow: hidden; user-select: none;
+      box-shadow: 0 6px 16px rgba(225,74,63,0.32);
+      transition: transform 0.15s ease;
+    }
+    .call-btn.active { transform: scale(0.97); }
+    .call-btn::before {
+      content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      animation: hosShockwave 2.4s var(--reveal-ease) infinite;
+    }
+    .call-btn::after {
+      content: ""; position: absolute; inset: 0; border-radius: 999px; pointer-events: none;
+      border: 1.5px solid rgba(255,255,255,0.20);
+      animation: hosShockwave 2.4s var(--reveal-ease) 0.8s infinite;
+    }
+    .call-btn svg { width: 16px; height: 16px; }
+
+    /* progress bar fill inside the call button when held */
+    .call-progress {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      background: rgba(255,255,255,0.18); width: 0%;
+      transition: width 0.08s linear;
+      border-radius: 999px;
+    }
+    .call-progress.snap-zero { transition: width 0.4s var(--reveal-ease); }
+
+    /* Footer */
+    .footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--divider);
+      color: var(--ink-2); font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-mono { font-family: var(--font-mono); letter-spacing: 0.06em; }
+
+    /* ─── keyframes ─── */
+    @keyframes hosLive {
+      0%   { box-shadow: 0 0 0 0 rgba(46,139,94,0.55); }
+      70%  { box-shadow: 0 0 0 10px rgba(46,139,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(46,139,94,0); }
+    }
+    @keyframes hosHeart {
+      0%, 30%, 60%, 100% { transform: scale(1); }
+      15%, 45%           { transform: scale(1.4); }
+    }
+    @keyframes hosBreathe {
+      0%, 100% { opacity: 0.55; }
+      50%      { opacity: 1; }
+    }
+    @keyframes hosGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225,74,63,0); }
+      50%      { box-shadow: 0 16px 40px rgba(225,74,63,0.20); }
+    }
+    @keyframes hosShockwave {
+      0%   { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+  </style>
+</head>
+<body data-screen-label="01 Emergency profile · public web v2">
+
+  <div class="page">
+
+    <header class="topbar reveal" data-delay="0">
+      <div class="brand">
+        <img src="../../assets/logo.svg" width="36" height="36" alt="Vital"/>
+        <div>
+          <div class="brand-name">Vital</div>
+          <div class="brand-sub">HealthOS · Emergency</div>
+        </div>
+      </div>
+      <span class="live"><span class="live-dot"></span>LIVE · UPDATED 2H AGO</span>
+    </header>
+
+    <div class="eyebrow reveal" data-delay="1">If found, this person needs:</div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card reveal" data-delay="2">
+        <div>
+          <div style="font-size:11px; font-weight:500; color: var(--ink-3); letter-spacing:0.08em; text-transform:uppercase;">Patient</div>
+          <div class="hero-name">Gnanasampanthar<br/>Vithuran</div>
+          <div class="hero-meta">32 · Male · O.D.</div>
+        </div>
+        <div class="hero-stamp">VTL · VTHRN · v3.5 · Apollo Hospital, Chennai</div>
+      </div>
+      <div class="blood-tile reveal" data-delay="3">
+        <div class="blood-label">BLOOD TYPE</div>
+        <div class="blood-value">A+</div>
+        <div class="blood-rh">Rh positive</div>
+      </div>
+    </section>
+
+    <!-- ALLERGIES -->
+    <div class="reveal" data-delay="4" style="margin-top: 4px;">
+      <div style="display: flex; align-items: baseline; gap: 10px; padding: 0 6px;">
+        <div style="font-family: var(--font-display); font-weight: 600; font-size: 13px;
+          color: var(--emergency-ink); letter-spacing: 0.08em; text-transform: uppercase;">
+          Drug allergies
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--emergency-ink); opacity: 0.55;">
+          · 2 recorded
+        </div>
+      </div>
+
+      <section class="severe-card">
+        <span class="severe-badge">SEVERE</span>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--emergency); opacity: 0.7; text-transform: uppercase;">Avoid completely</div>
+        <div class="severe-name">Penicillin</div>
+        <div class="severe-react">Anaphylaxis — needs epinephrine on contact. Cross-reactive with all β-lactams (amoxicillin, cephalosporins, carbapenems).</div>
+      </section>
+
+      <div class="mild-row">
+        <span class="mild-dot"></span>
+        <div style="flex:1">
+          <div class="mild-name">Aspirin</div>
+          <div class="mild-react">GI bleed history · 2023</div>
+        </div>
+        <span class="mild-tag">Moderate</span>
+      </div>
+    </div>
+
+    <!-- CONDITIONS + MEDS -->
+    <div class="grid">
+      <section class="card conditions reveal" data-delay="5">
+        <div class="card-head">
+          <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+          <span class="card-title">Conditions</span>
+        </div>
+        <div class="condition-list">
+          <div class="condition-row"><span>Hypertension</span><span class="condition-year">since '21</span></div>
+          <div class="condition-row"><span>Type 2 Diabetes</span><span class="condition-year">since '21</span></div>
+        </div>
+      </section>
+
+      <section class="card meds reveal" data-delay="6">
+        <div class="card-head">
+          <span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="6" rx="3"/><line x1="12" y1="9" x2="12" y2="15"/></svg></span>
+          <span class="card-title">Active meds</span>
+        </div>
+        <div class="med-row"><span class="med-nm">Metformin</span><span class="med-dose">500 mg · 2× daily</span></div>
+        <div class="med-row"><span class="med-nm">Amlodipine</span><span class="med-dose">5 mg · morning</span></div>
+        <div class="med-row"><span class="med-nm">Atorvastatin</span><span class="med-dose">10 mg · night</span></div>
+      </section>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="contact reveal" data-delay="7">
+      <div class="contact-avatar">PG</div>
+      <div style="flex:1; min-width: 0;">
+        <div class="contact-name">Priya Gnanasampanthar</div>
+        <div class="contact-rel">Sister · Emergency contact</div>
+        <div class="contact-num">+91 98XXX 12345 · Chennai</div>
+      </div>
+    </section>
+
+    <div class="footer reveal" data-delay="8">
+      <span>Public sections shared by patient</span>
+      <span class="footer-mono">VTL · VTHRN · A+ · v3.5</span>
+    </div>
+  </div>
+
+  <!-- Floating CTA — hold to call -->
+  <div class="cta-bar reveal" data-delay="9">
+    <div class="cta-stack">
+      <span class="cta-label">In an emergency</span>
+      <span class="cta-sub" id="cta-sub">Hold to call Priya</span>
+    </div>
+    <button class="call-btn" id="callBtn">
+      <span class="call-progress" id="callProgress"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      <span style="position: relative; z-index: 1;">Call Priya</span>
+    </button>
+  </div>
+
+  <script>
+    // ─── Reveal entrance — JS-driven so it survives iframe animation throttling ───
+    (function reveal() {
+      const els = [...document.querySelectorAll('.reveal')];
+      // Set initial hidden state via inline style (so JS-disabled clients see content)
+      els.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(14px)';
+      });
+      function animate(el, startTime, duration) {
+        const ease = (t) => 1 - Math.pow(1 - t, 3); // easeOutCubic
+        function frame(now) {
+          const p = Math.min(1, (now - startTime) / duration);
+          const e = ease(p);
+          el.style.opacity = String(e);
+          el.style.transform = `translateY(${(1 - e) * 14}px)`;
+          if (p < 1) requestAnimationFrame(frame);
+          else { el.style.transform = ''; el.style.opacity = ''; }
+        }
+        requestAnimationFrame(frame);
+      }
+      els.forEach((el, i) => {
+        const d = parseInt(el.dataset.delay || i, 10);
+        const delayMs = 40 + d * 70;
+        setTimeout(() => animate(el, performance.now(), 560), delayMs);
+      });
+    })();
+
+    // ─── Hold-to-call ───
+    const btn = document.getElementById('callBtn');
+    const bar = document.getElementById('callProgress');
+    const sub = document.getElementById('cta-sub');
+    const DURATION = 1200;
+    let raf, start = null, fired = false;
+
+    function tick(t) {
+      if (start === null) start = t;
+      const p = Math.min(1, (t - start) / DURATION);
+      bar.style.width = (p * 100) + '%';
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+      } else if (!fired) {
+        fired = true;
+        sub.textContent = 'Calling…';
+        btn.style.background = '#2E8B5E';
+        setTimeout(() => {
+          bar.classList.add('snap-zero');
+          bar.style.width = '0%';
+          btn.style.background = '';
+          sub.textContent = 'Hold to call Priya';
+          fired = false; start = null;
+          setTimeout(() => bar.classList.remove('snap-zero'), 450);
+        }, 1500);
+      }
+    }
+    function begin(e) {
+      if (e) e.preventDefault();
+      if (fired) return;
+      btn.classList.add('active');
+      start = null;
+      raf = requestAnimationFrame(tick);
+    }
+    function end() {
+      btn.classList.remove('active');
+      cancelAnimationFrame(raf);
+      if (!fired) {
+        bar.classList.add('snap-zero');
+        bar.style.width = '0%';
+        setTimeout(() => bar.classList.remove('snap-zero'), 400);
+      }
+    }
+    btn.addEventListener('mousedown', begin);
+    btn.addEventListener('touchstart', begin, { passive: false });
+    btn.addEventListener('mouseup', end);
+    btn.addEventListener('mouseleave', end);
+    btn.addEventListener('touchend', end);
+    btn.addEventListener('touchcancel', end);
+  </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* =============================================================
+   Vital — Design Tokens
+   Colors, type, spacing, radii, shadow, motion
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- COLOR ---------------------------------------- */
+
+  /* Canvas + surfaces (white base) */
+  --canvas:        #FFFFFF;   /* pure white \u2014 primary backdrop */
+  --canvas-sunk:   #F6F4EF;   /* very subtle warm \u2014 nested wells, sidebars */
+  --canvas-warm:   #F4F2EC;   /* the prior cream \u2014 reserved for "paper" callouts */
+  --surface:       #FFFFFF;   /* cards \u2014 defined by border on white canvas */
+  --surface-dark:  #161512;   /* dark capsule \u2014 nav, primary button */
+  --surface-dark-2:#262522;   /* dark capsule hover */
+
+  /* Ink (text) */
+  --ink-1:         #0E0E0C;   /* primary */
+  --ink-2:         #6B6A63;   /* secondary */
+  --ink-3:         #A8A69D;   /* tertiary / hint */
+  --ink-inverse:   #FFFFFF;   /* text on dark capsule */
+  --ink-inverse-2: #B5B3AB;   /* secondary text on dark capsule */
+
+  /* Borders & dividers \u2014 slightly more visible on white */
+  --border:        #ECEAE4;
+  --border-strong: #DDD9CE;
+  --divider:       #F2EFE8;
+
+  /* Pastel content surfaces — each with paired -ink for legible text */
+  --mint:          #DCEDD7;
+  --mint-ink:      #1F4A2C;
+  --peach:         #FDD9C4;
+  --peach-ink:     #6E2B0E;
+  --butter:        #F8E5A1;
+  --butter-ink:    #5A4308;
+  --sky:           #CDE7F1;
+  --sky-ink:       #14425A;
+  --lilac:         #DCD3F0;
+  --lilac-ink:     #341A6E;
+
+  /* Semantic */
+  --emergency:     #E14A3F;   /* allergies, danger, SOS */
+  --emergency-bg:  #FBE5E1;
+  --emergency-ink: #5A1410;
+  --healthy:       #2E8B5E;
+  --healthy-bg:    #DCEDD7;
+  --healthy-ink:   #1F4A2C;
+  --info:          #2F6FCE;
+  --info-bg:       #DCE7F8;
+  --info-ink:      #14305A;
+  --warning:       #D69A1B;
+  --warning-bg:    #F8E5A1;
+  --warning-ink:   #5A4308;
+
+  /* Brand */
+  --brand-ink:    #16161A;   /* Vital ink — slightly cooler than ink-1 */
+  --brand-paper:  #FBF8F1;   /* warm paper backdrop in marketing surfaces */
+  --brand-lime:   #D4FF3F;   /* electric lime — primary brand accent */
+  --brand-lime-deep: #B8E028; /* hover/active for lime */
+
+  /* Plan colors */
+  --pro:           #2E2A22;   /* near-black for pro badge */
+  --pro-accent:    #D9B45F;   /* warm gold */
+
+  /* ---------- TYPE ----------------------------------------- */
+
+  --font-display:  'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-body:     'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type scale — size / line-height */
+  --t-display-xl:  56px;  --t-display-xl-lh:  56px;
+  --t-display-lg:  44px;  --t-display-lg-lh:  48px;
+  --t-display-md:  32px;  --t-display-md-lh:  36px;
+  --t-title:       22px;  --t-title-lh:       28px;
+  --t-subtitle:    18px;  --t-subtitle-lh:    24px;
+  --t-body:        16px;  --t-body-lh:        24px;
+  --t-small:       14px;  --t-small-lh:       20px;
+  --t-label:       13px;  --t-label-lh:       16px;
+  --t-meta:        12px;  --t-meta-lh:        16px;
+
+  /* Weights */
+  --w-regular: 400;
+  --w-medium:  500;
+  --w-semi:    600;
+  --w-bold:    700;
+  --w-black:   800;
+
+  /* ---------- SPACING (8px grid) --------------------------- */
+  /* Everything is a multiple of 8. The half-step (4px) is reserved
+     for icon-text gaps and the inner dot/chip alignment. */
+
+  --space-0_5: 4px;    /* half-step — only for icon gaps and dots */
+  --space-1:   8px;    /* 1 unit  — chip padding, gap between siblings */
+  --space-2:  16px;    /* 2       — list padding, small section gap */
+  --space-3:  24px;    /* 3       — card padding (standard), grid gap */
+  --space-4:  32px;    /* 4       — section gap */
+  --space-5:  40px;    /* 5       — hero padding, generous section */
+  --space-6:  48px;    /* 6       — major section, large hero gap */
+  --space-8:  64px;    /* 8       — page top spacing */
+  --space-10: 80px;    /* 10      — between major regions */
+  --space-12: 96px;    /* 12      — full-bleed margins on desktop */
+  --space-16:128px;    /* 16      — hero verticals */
+
+  /* ---------- RADIUS (snapped to 8px grid) ---------------- */
+
+  --r-sm:    8px;     /* chips, badges, small pills */
+  --r-md:   16px;     /* buttons, fields, inner elements */
+  --r-lg:   20px;     /* blood badge (deliberate off-grid for warmth) */
+  --r-xl:   24px;     /* standard card */
+  --r-2xl:  32px;     /* hero card */
+  --r-3xl:  40px;     /* full surfaces, big hero */
+  --r-pill:999px;
+
+  /* ---------- SHADOW --------------------------------------- */
+
+  --shadow-nav: 0 8px 24px rgba(14,14,12,0.12);
+  --shadow-fab-emergency: 0 12px 28px rgba(225,74,63,0.32);
+  --shadow-card-hover: 0 6px 18px rgba(14,14,12,0.06);
+
+  /* ---------- MOTION --------------------------------------- */
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur:      220ms;
+  --dur-slow: 400ms;
+}
+
+/* =============================================================
+   Semantic / element styles
+   ============================================================= */
+
+html, body {
+  background: var(--canvas);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  font-weight: var(--w-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display + headings */
+.display-xl, h1.hero {
+  font-family: var(--font-display);
+  font-size: var(--t-display-xl);
+  line-height: var(--t-display-xl-lh);
+  font-weight: var(--w-bold);
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+}
+
+.display-lg, h1 {
+  font-family: var(--font-display);
+  font-size: var(--t-display-lg);
+  line-height: var(--t-display-lg-lh);
+  font-weight: var(--w-bold);
+  letter-spacing: -0.02em;
+  color: var(--ink-1);
+}
+
+.display-md, h2 {
+  font-family: var(--font-display);
+  font-size: var(--t-display-md);
+  line-height: var(--t-display-md-lh);
+  font-weight: var(--w-bold);
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+}
+
+.title, h3 {
+  font-family: var(--font-display);
+  font-size: var(--t-title);
+  line-height: var(--t-title-lh);
+  font-weight: var(--w-semi);
+  letter-spacing: -0.005em;
+  color: var(--ink-1);
+}
+
+.subtitle, h4 {
+  font-size: var(--t-subtitle);
+  line-height: var(--t-subtitle-lh);
+  font-weight: var(--w-semi);
+  color: var(--ink-1);
+}
+
+.body, p {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--ink-1);
+  text-wrap: pretty;
+}
+
+.body-2 {
+  font-size: var(--t-body);
+  line-height: var(--t-body-lh);
+  color: var(--ink-2);
+}
+
+.small { font-size: var(--t-small); line-height: var(--t-small-lh); }
+
+.label {
+  font-size: var(--t-label);
+  line-height: var(--t-label-lh);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.meta {
+  font-size: var(--t-meta);
+  line-height: var(--t-meta-lh);
+  color: var(--ink-2);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+/* Greeting pattern — "Hi Name," + "How can I help you today?" */
+.greeting {
+  font-family: var(--font-display);
+  font-size: var(--t-display-md);
+  line-height: var(--t-display-md-lh);
+  font-weight: var(--w-bold);
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+}
